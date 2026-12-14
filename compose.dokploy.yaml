@@ -5,12 +5,17 @@ services:
     extends:
       file: compose.yaml
       service: app
+    build:
+      context: .
+      args:
+        NODE_REGISTRY: docker.arvancloud.ir
     networks:
       - default
   broker:
     extends:
       file: compose.yaml
       service: broker
+    image: docker.arvancloud.ir/library/eclipse-mosquitto:2.0.22
     networks:
       - default
       - dokploy-network

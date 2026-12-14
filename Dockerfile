@@ -1,4 +1,5 @@
-FROM node:24-bookworm-slim AS build
+ARG NODE_REGISTRY=docker.io
+FROM ${NODE_REGISTRY}/library/node:24-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -8,7 +9,7 @@ COPY server ./server
 COPY web ./web
 RUN npm run build
 
-FROM node:24-bookworm-slim AS runtime
+FROM ${NODE_REGISTRY}/library/node:24-bookworm-slim AS runtime
 ENV NODE_ENV=production PORT=3000 DATA_DIR=/app/data
 WORKDIR /app
 COPY package.json package-lock.json ./
